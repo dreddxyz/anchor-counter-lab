@@ -1,0 +1,6 @@
+[programs.localnet]
+counter_lab = "7r3iSTH51fP3JEyyWGhtvMyqif5r4jjTXufKD9az5ULU"
+
+[provider]
+cluster = "localnet"
+wallet = "~/.config/solana/id.json"
