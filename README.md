@@ -33,9 +33,9 @@ The [native instruction test](programs/counter-lab/tests/dispatch.rs) prepares t
 From the repository root, run just the [native instruction test](programs/counter-lab/tests/dispatch.rs):
 
 ```sh
-cargo test --locked -p counter-lab --test dispatch
+cargo test --locked -p counter-lab --test dispatch -- --show-output
 ```
 
-The test starts with 41 in the serialized account, sends an encoded increment through the program entrypoint, and asserts that the account now contains 42. Cargo reports one passing test.
+The test starts with 41 in the serialized account, sends an encoded increment through the program entrypoint, and asserts that the account now contains 42. The test prints the instruction bytes and both account snapshots. [Step through this recording in Vault Replay](https://dreddxyz.github.io/secure-vault/#anchor-counter/1).
 
 For a Solidity example, open the [Vault Replay midpoint checkpoint](https://dreddxyz.github.io/secure-vault/#midpoint/4). Advance one step to see the two payout schedules diverge, then export that step as a Foundry test. [Portfolio](https://dreddxyz.github.io/#work)

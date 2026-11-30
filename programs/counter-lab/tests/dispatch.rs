@@ -11,9 +11,12 @@ fn increment_dispatch_writes_the_owners_counter() {
     let system_program = Pubkey::default();
     let mut data = Vec::new();
     Counter { value: 41 }.try_serialize(&mut data).unwrap();
+    println!("account_before={data:02x?}");
     let mut owner_lamports = 1;
     let mut counter_lamports = 1;
     let instruction_data = instruction::Increment {}.data();
+
+    println!("increment_instruction={instruction_data:02x?}");
 
     {
         let owner_info = AccountInfo::new(
@@ -39,4 +42,5 @@ fn increment_dispatch_writes_the_owners_counter() {
 
     let saved = Counter::try_deserialize(&mut data.as_slice()).unwrap();
     assert_eq!(saved.value, 42);
+    println!("account_after={data:02x?}");
 }
