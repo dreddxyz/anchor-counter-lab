@@ -27,3 +27,15 @@ The build writes the Solana executable to `target/deploy/counter_lab.so` and the
 Three unit tests check successive increments, the transition from `u64::MAX - 1` through overflow, and the serialized size allocated by `initialize`.
 
 The [native instruction test](programs/counter-lab/tests/dispatch.rs) prepares the account bytes for `41`, encodes `increment`, calls the Anchor entrypoint, and reads back `42`. It exercises account validation and serialization on the host. Creating the PDA through the System Program and executing the compiled SBF binary in a validator are outside this first test suite.
+
+## Reproduce the counter checkpoint
+
+From the repository root, run just the [native instruction test](programs/counter-lab/tests/dispatch.rs):
+
+```sh
+cargo test --locked -p counter-lab --test dispatch
+```
+
+The test starts with 41 in the serialized account, sends an encoded increment through the program entrypoint, and asserts that the account now contains 42. Cargo reports one passing test.
+
+For a Solidity example, open the [Vault Replay midpoint checkpoint](https://dreddxyz.github.io/secure-vault/#midpoint/4). Advance one step to see the two payout schedules diverge, then export that step as a Foundry test. [Portfolio](https://dreddxyz.github.io/#work)
